@@ -1,0 +1,32 @@
+# Arduino IDE
+*.o
+*.a
+*.so
+.*.swp
+*~
+.DS_Store
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build artifacts
+*.hex
+*.bin
+*.elf
+
+# Python/PlatformIO
+__pycache__/
+*.py[cod]
+*$py.class
+.platformio/
+.pio/
+
+# Credentials (never commit!)
+secrets.h
+secrets.cpp
+config.local.h

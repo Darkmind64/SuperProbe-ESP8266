@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1400" height="900" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900">
+  <defs>
+    <style>
+      .title { font-size: 24px; font-weight: bold; }
+      .heading { font-size: 16px; font-weight: bold; }
+      .label { font-size: 12px; }
+      .small { font-size: 10px; }
+      .component { fill: none; stroke: #000; stroke-width: 2; }
+      .wire { stroke: #000; stroke-width: 2; fill: none; }
+      .bus { stroke: #0066cc; stroke-width: 3; fill: none; }
+      .gpio-label { font-size: 11px; font-weight: bold; fill: #d00; }
+      .note { font-size: 9px; fill: #666; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="900" fill="#fff"/>
+
+  <!-- Title -->
+  <text x="700" y="30" class="title" text-anchor="middle">SuperProbe ESP8266 — Schematic Rev 1.1</text>
+  <text x="700" y="50" class="heading" text-anchor="middle">Single Probe Tip • 25 Modes • 3.3V/5V Compatible</text>
+
+  <!-- ===== LEFT SECTION: PROBE INPUT NETWORK ===== -->
+  <text x="50" y="70" class="heading">PROBE NETWORK</text>
+
+  <!-- J1 — Probe Tip Connector -->
+  <rect x="20" y="100" width="80" height="50" class="component"/>
+  <text x="60" y="125" class="label" text-anchor="middle">J1</text>
+  <text x="60" y="140" class="label" text-anchor="middle">PROBE TIP</text>
+  <text x="60" y="153" class="small" text-anchor="middle">(Banana 4mm Red)</text>
+
+  <!-- J2 — GND Reference -->
+  <rect x="20" y="170" width="80" height="50" class="component"/>
+  <text x="60" y="195" class="label" text-anchor="middle">J2</text>
+  <text x="60" y="210" class="label" text-anchor="middle">GND REF</text>
+  <text x="60" y="223" class="small" text-anchor="middle">(Banana 4mm Black)</text>
+
+  <!-- PROBE_TIP Vertical Bus -->
+  <line x1="180" y1="80" x2="180" y2="700" class="bus"/>
+  <text x="180" y="75" class="label" text-anchor="middle" fill="#0066cc">PROBE_TIP</text>
+
+  <!-- Wire from J1 to bus -->
+  <line x1="100" y1="125" x2="180" y2="125" class="wire"/>
+
+  <!-- Wire from J2 to GND label -->
+  <line x1="100" y1="195" x2="160" y2="195" class="wire"/>
+  <text x="165" y="200" class="label">GND</text>
+
+  <!-- ===== SIGNAL PATHS ===== -->
+
+  <!-- R1 — 10kΩ — GPIO12 Protection -->
+  <rect x="220" y="110" width="100" height="30" class="component"/>
+  <text x="270" y="130" class="label" text-anchor="middle">R1 10kΩ</text>
+  <line x1="180" y1="125" x2="220" y2="125" class="wire"/>
+  <line x1="320" y1="125" x2="380" y2="125" class="wire"/>
+  <text x="385" y="130" class="gpio-label">→ GPIO12</text>
+
+  <!-- D1/D2 Clamp Cluster (on GPIO12 node) -->
+  <text x="380" y="100" class="small" fill="#0066">+3V3</text>
+  <rect x="360" y="105" width="40" height="15" class="component"/>
+  <text x="380" y="115" class="small" text-anchor="middle">D1</text>
+  <line x1="380" y1="105" x2="380" y2="100" class="wire"/>
+  <line x1="380" y1="120" x2="380" y2="125" class="wire"/>
+
+  <rect x="360" y="125" width="40" height="15" class="component"/>
+  <text x="380" y="135" class="small" text-anchor="middle">D2</text>
+  <line x1="380" y1="140" x2="380" y2="145" class="wire"/>
+  <text x="380" y="150" class="small" fill="#0066">GND</text>
+
+  <text x="410" y="125" class="note">5V clamp: R1+D1→3.6V ✓</text>
+
+  <!-- R2 — 100kΩ — GPIO13 -->
+  <rect x="220" y="165" width="100" height="30" class="component"/>
+  <text x="270" y="185" class="label" text-anchor="middle">R2 100kΩ</text>
+  <line x1="180" y1="180" x2="220" y2="180" class="wire"/>
+  <line x1="320" y1="180" x2="380" y2="180" class="wire"/>
+  <text x="385" y="185" class="gpio-label">→ GPIO13</text>
+  <text x="410" y="185" class="note">(I²C SCL sniffer)</text>
+
+  <!-- D3 + R3 — GPIO15 LED/Diode Path -->
+  <text x="185" y="235" class="gpio-label">← GPIO15</text>
+
+  <rect x="330" y="220" width="40" height="30" class="component"/>
+  <text x="350" y="240" class="small" text-anchor="middle">D3</text>
+
+  <rect x="220" y="220" width="100" height="30" class="component"/>
+  <text x="270" y="240" class="label" text-anchor="middle">R3 470Ω</text>
+
+  <line x1="180" y1="235" x2="220" y2="235" class="wire"/>
+  <line x1="370" y1="235" x2="410" y2="235" class="wire"/>
+
+  <text x="410" y="240" class="note">D3 blocks probe→GPIO15 at boot ✓</text>
+
+  <!-- R4 — 330Ω — GPIO14 -->
+  <rect x="220" y="280" width="100" height="30" class="component"/>
+  <text x="270" y="300" class="label" text-anchor="middle">R4 330Ω</text>
+  <line x1="180" y1="295" x2="220" y2="295" class="wire"/>
+  <line x1="320" y1="295" x2="380" y2="295" class="wire"/>
+  <text x="385" y="300" class="gpio-label">← GPIO14</text>
+  <text x="410" y="300" class="note">Short-circuit protection: 10mA max ✓</text>
+
+  <!-- ===== ADC VOLTAGE DIVIDER ===== -->
+  <text x="180" y="360" class="heading" text-anchor="middle">ADC DIVIDER</text>
+  <text x="180" y="378" class="small" text-anchor="middle">R5=680kΩ / R6=100kΩ  ratio 1/7.8</text>
+
+  <!-- R5 Vertical -->
+  <rect x="160" y="400" width="40" height="80" class="component"/>
+  <text x="180" y="440" class="label" text-anchor="middle">R5</text>
+  <text x="180" y="455" class="label" text-anchor="middle">680kΩ</text>
+
+  <line x1="180" y1="295" x2="180" y2="400" class="wire"/>
+
+  <!-- ADC Node Junction -->
+  <circle cx="180" cy="480" r="4" fill="#000"/>
+  <text x="220" y="485" class="label">ADC_NODE</text>
+  <text x="335" y="485" class="gpio-label">→ A0</text>
+  <line x1="220" y1="480" x2="335" y2="480" class="wire"/>
+
+  <!-- R6 Vertical -->
+  <rect x="160" y="500" width="40" height="80" class="component"/>
+  <text x="180" y="540" class="label" text-anchor="middle">R6</text>
+  <text x="180" y="555" class="label" text-anchor="middle">100kΩ</text>
+
+  <line x1="180" y1="480" x2="180" y2="500" class="wire"/>
+  <line x1="180" y1="580" x2="180" y2="600" class="wire"/>
+  <text x="180" y="620" class="label" text-anchor="middle">GND</text>
+
+  <text x="210" y="540" class="note">3.3V→0.42V  5V→0.64V  25V→3.21V</text>
+
+  <!-- ===== BUTTONS ===== -->
+  <text x="50" y="670" class="heading">BUTTONS</text>
+
+  <!-- SW1 Button 1 -->
+  <rect x="20" y="690" width="110" height="40" class="component"/>
+  <text x="75" y="715" class="label" text-anchor="middle">SW1 Button1</text>
+
+  <text x="10" y="705" class="small">GPIO0</text>
+  <text x="135" y="705" class="small">GND</text>
+  <line x1="20" y1="705" x2="10" y2="705" class="wire"/>
+  <line x1="130" y1="705" x2="140" y2="705" class="wire"/>
+
+  <!-- SW2 Button 2 -->
+  <rect x="20" y="750" width="110" height="40" class="component"/>
+  <text x="75" y="775" class="label" text-anchor="middle">SW2 Button2</text>
+
+  <text x="10" y="765" class="small">GPIO2</text>
+  <text x="135" y="765" class="small">GND</text>
+  <line x1="20" y1="765" x2="10" y2="765" class="wire"/>
+  <line x1="130" y1="765" x2="140" y2="765" class="wire"/>
+
+  <text x="20" y="810" class="note">⚠ Do NOT hold LOW at power-on (boot pins)</text>
+
+  <!-- ===== MIDI INPUT (Optional) ===== -->
+  <rect x="20" y="50" width="110" height="40" class="component" stroke-dasharray="4,4"/>
+  <text x="75" y="65" class="label" text-anchor="middle">J3 DIN-5</text>
+  <text x="75" y="80" class="small" text-anchor="middle">MIDI (optional)</text>
+
+  <rect x="150" y="55" width="60" height="30" class="component"/>
+  <text x="180" y="73" class="label" text-anchor="middle">R7 220Ω</text>
+
+  <line x1="130" y1="70" x2="150" y2="70" class="wire"/>
+  <line x1="210" y1="70" x2="260" y2="70" class="wire"/>
+  <text x="265" y="75" class="gpio-label">→ GPIO3</text>
+
+  <!-- ===== RIGHT SECTION: U1 MODULE ===== -->
+  <rect x="500" y="80" width="420" height="700" class="component" stroke-width="3"/>
+  <text x="710" y="110" class="title" text-anchor="middle">U1</text>
+  <text x="710" y="135" class="heading" text-anchor="middle">Heltec WiFi Kit 8</text>
+  <text x="710" y="155" class="label" text-anchor="middle">ESP8266 @ 160 MHz + OLED SSD1306 128×32</text>
+
+  <!-- GPIO Labels inside U1 -->
+  <line x1="500" y1="170" x2="920" y2="170" stroke="#ccc" stroke-width="1"/>
+
+  <text x="515" y="195" class="label">GPIO12 (D6)  ←  PROBE_INPUT</text>
+  <text x="515" y="220" class="label">GPIO13 (D7)  ←  SCL sniffer / CAP charge</text>
+  <text x="515" y="245" class="label">GPIO14 (D5)  ←  PROBE_OUTPUT</text>
+  <text x="515" y="270" class="label">GPIO15 (D8)  ←  LED_CTRL</text>
+  <text x="515" y="295" class="label">A0           ←  ADC input (÷7.8 divider)</text>
+
+  <line x1="500" y1="310" x2="920" y2="310" stroke="#ccc" stroke-width="1"/>
+
+  <text x="515" y="335" class="label">GPIO0  (D3)  ←  BUTTON 1 (INPUT_PULLUP)</text>
+  <text x="515" y="360" class="label">GPIO2  (D4)  ←  BUTTON 2 (INPUT_PULLUP)</text>
+
+  <line x1="500" y1="375" x2="920" y2="375" stroke="#ccc" stroke-width="1"/>
+
+  <text x="515" y="400" class="label">GPIO3  (RX)  ←  MIDI / DMX512 input</text>
+
+  <line x1="500" y1="415" x2="920" y2="415" stroke="#ccc" stroke-width="1"/>
+
+  <text x="515" y="440" class="label">GPIO4  (D2)  SDA  ┐</text>
+  <text x="515" y="465" class="label">GPIO5  (D1)  SCL  ├──  SW I2C → OLED (addr 0x3C)</text>
+  <text x="515" y="490" class="label">GPIO16 (D0)  RST  ┘  ⚠ OLED reset — do NOT use!</text>
+
+  <line x1="500" y1="505" x2="920" y2="505" stroke="#ccc" stroke-width="1"/>
+
+  <text x="515" y="530" class="label" fill="#0066">3V3  ←  USB 5V → LDO (500 mA max)</text>
+  <text x="515" y="555" class="label">GND</text>
+
+  <line x1="500" y1="570" x2="920" y2="570" stroke="#ccc" stroke-width="1"/>
+
+  <text x="515" y="595" class="label">C1  100nF  (X7R 0805)  3V3─C1─GND  (HF decoupling)</text>
+  <text x="515" y="620" class="label">C2   10µF  16V (0805)  3V3─C2─GND  (LF decoupling)</text>
+
+  <line x1="500" y1="635" x2="920" y2="635" stroke="#ccc" stroke-width="1"/>
+
+  <text x="515" y="660" class="heading">Power Budget:</text>
+  <text x="515" y="680" class="label">WiFi off: ~100 mA   |   WiFi on: ~180 mA</text>
+  <text x="515" y="705" class="label">LiPo SH1.25-2: ~10–12 h autonomy</text>
+
+  <line x1="500" y1="720" x2="920" y2="720" stroke="#ccc" stroke-width="1"/>
+
+  <text x="515" y="745" class="label">Firmware: SuperProbe.ino  (~3 200 lines)</text>
+  <text x="515" y="770" class="heading">25 modes  (NUM_MODES = 25, modes 0–24)</text>
+
+  <!-- ===== LEGEND & NOTES ===== -->
+  <text x="50" y="850" class="heading">KEY DESIGN NOTES</text>
+
+  <text x="50" y="870" class="label">• Single probe tip (J1) for all measurements — no external switches needed</text>
+  <text x="50" y="885" class="label">• GPIO14, GPIO15, GPIO13 default to INPUT (high-Z) in firmware to avoid loading probe</text>
+
+  <text x="550" y="870" class="label">• D3 (BAT54) boot protection: blocks probe→GPIO15 at startup, allows GPIO15→probe during LED/diode test</text>
+  <text x="550" y="885" class="label">• Fixed ADC divider (no JP1 switch): all ADC readings × 7.8 in firmware for 0–25V range</text>
+
+</svg>

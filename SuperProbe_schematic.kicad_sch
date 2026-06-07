@@ -1,0 +1,533 @@
+(kicad_sch (version 20230121) (generator eeschema)
+
+  (uuid "a1b2c3d4-e5f6-7890-abcd-ef1234567890")
+  (paper "A4")
+
+  (title_block
+    (title "SuperProbe ESP8266")
+    (date "2026-05-14")
+    (rev "1.1")
+    (company "")
+    (comment 1 "25 modes — single probe tip — 3.3V/5V compatible")
+    (comment 2 "Heltec WiFi Kit 8 — no external switches — firmware-controlled")
+  )
+
+  (lib_symbols)
+
+
+  (text "SuperProbe ESP8266  —  Schematic Rev 1.1" (at 148 18 0)
+    (effects (font (size 2.5 2.5) (bold yes)) )
+    (uuid "00000001-0000-0000-0000-000000000000"))
+
+  (text "PROBE INPUT NETWORK" (at 72 24 0)
+    (effects (font (size 1.5 1.5) (bold yes)) )
+    (uuid "00000002-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 153 28) (end 285 180)
+    (stroke (width 0.5) (type default)) (fill (type background))
+    (uuid "00000003-0000-0000-0000-000000000000"))
+
+  (text "U1  —  Heltec WiFi Kit 8" (at 219 33 0)
+    (effects (font (size 2 2) (bold yes)) )
+    (uuid "00000004-0000-0000-0000-000000000000"))
+
+  (text "ESP8266 @ 160 MHz  +  OLED SSD1306 128x32" (at 219 38 0)
+    (effects (font (size 1.27 1.27)) )
+    (uuid "00000005-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 153 41) (xy 285 41))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000006-0000-0000-0000-000000000000"))
+
+  (text "GPIO12 (D6)  PROBE_INPUT     ← R1 (10 kΩ) ← probe tip" (at 157 45 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000007-0000-0000-0000-000000000000"))
+
+  (text "GPIO13 (D7)  SCL sniffer     ← R2 (100 kΩ) ← probe tip" (at 157 51 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000008-0000-0000-0000-000000000000"))
+
+  (text "GPIO14 (D5)  PROBE_OUTPUT    → R4 (330 Ω) → probe tip" (at 157 57 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000009-0000-0000-0000-000000000000"))
+
+  (text "GPIO15 (D8)  LED_CTRL        → D3 → R3 (470 Ω) → probe tip" (at 157 63 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000000a-0000-0000-0000-000000000000"))
+
+  (text "A0           ADC input       ← R5/R6 divider (÷7.8) ← probe tip" (at 157 69 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000000b-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 153 73) (xy 285 73))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000000c-0000-0000-0000-000000000000"))
+
+  (text "GPIO0  (D3)  BUTTON 1        ← SW1 ← GND  (INPUT_PULLUP)" (at 157 77 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000000d-0000-0000-0000-000000000000"))
+
+  (text "GPIO2  (D4)  BUTTON 2        ← SW2 ← GND  (INPUT_PULLUP)" (at 157 83 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000000e-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 153 87) (xy 285 87))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000000f-0000-0000-0000-000000000000"))
+
+  (text "GPIO3  (RX)  MIDI / DMX512   ← R7 (220 Ω) ← J3 DIN-5 pin4" (at 157 91 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000010-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 153 95) (xy 285 95))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000011-0000-0000-0000-000000000000"))
+
+  (text "GPIO4  (D2)  SDA  ─┐" (at 157 99 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000012-0000-0000-0000-000000000000"))
+
+  (text "GPIO5  (D1)  SCL  ─┤  SW I2C → OLED SSD1306 (addr 0x3C)" (at 157 105 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000013-0000-0000-0000-000000000000"))
+
+  (text "GPIO16 (D0)  RST  ─┘  ⚠ OLED reset — do NOT use for probe!" (at 157 111 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000014-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 153 115) (xy 285 115))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000015-0000-0000-0000-000000000000"))
+
+  (text "3V3  ← USB 5V → LDO regulator (500 mA max)" (at 157 119 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000016-0000-0000-0000-000000000000"))
+
+  (text "GND" (at 157 125 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000017-0000-0000-0000-000000000000"))
+
+  (text "C1 100nF (X7R 0805)  3V3─C1─GND  HF decoupling" (at 157 131 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000018-0000-0000-0000-000000000000"))
+
+  (text "C2  10µF 16V (0805)  3V3─C2─GND  LF decoupling" (at 157 137 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000019-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 153 141) (xy 285 141))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000001a-0000-0000-0000-000000000000"))
+
+  (text "Power budget:" (at 157 145 0)
+    (effects (font (size 1.1 1.1) (bold yes)))
+    (uuid "0000001b-0000-0000-0000-000000000000"))
+
+  (text "OLED: 5 mA   ESP8266 @ 160 MHz: 80 mA" (at 157 151 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000001c-0000-0000-0000-000000000000"))
+
+  (text "Total WiFi off: ~100 mA    WiFi on: ~180 mA" (at 157 157 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000001d-0000-0000-0000-000000000000"))
+
+  (text "LiPo SH1.25-2:  ~10-12 h autonomy" (at 157 163 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000001e-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 153 167) (xy 285 167))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000001f-0000-0000-0000-000000000000"))
+
+  (text "Firmware: SuperProbe.ino  (~3 200 lines)" (at 157 171 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000020-0000-0000-0000-000000000000"))
+
+  (text "25 modes  —  NUM_MODES = 25  (0 to 24)" (at 157 177 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000021-0000-0000-0000-000000000000"))
+
+
+  (polyline (pts (xy 45 30) (xy 45 148))
+    (stroke (width 0.5) (type default)) (fill (type none))
+    (uuid "00000022-0000-0000-0000-000000000000"))
+
+  (text "PROBE_TIP" (at 45 27 0)
+    (effects (font (size 1.27 1.27) (bold yes)) )
+    (uuid "00000023-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 8 76) (end 38 90)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000024-0000-0000-0000-000000000000"))
+
+  (text "J1" (at 11 80 0)
+    (effects (font (size 1.5 1.5) (bold yes)))
+    (uuid "00000025-0000-0000-0000-000000000000"))
+
+  (text "PROBE TIP" (at 23 81 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "00000026-0000-0000-0000-000000000000"))
+
+  (text "Banana 4mm Red" (at 23 85 0)
+    (effects (font (size 0.9 0.9)) )
+    (uuid "00000027-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 38 83) (xy 45 83))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000028-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 8 93) (end 38 107)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000029-0000-0000-0000-000000000000"))
+
+  (text "J2" (at 11 97 0)
+    (effects (font (size 1.5 1.5) (bold yes)))
+    (uuid "0000002a-0000-0000-0000-000000000000"))
+
+  (text "GND REF" (at 23 98 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "0000002b-0000-0000-0000-000000000000"))
+
+  (text "Banana 4mm Black" (at 23 102 0)
+    (effects (font (size 0.9 0.9)) )
+    (uuid "0000002c-0000-0000-0000-000000000000"))
+
+  (text "→ GND" (at 40 100 0)
+    (effects (font (size 1.0 1.0)))
+    (uuid "0000002d-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 55 41) (end 88 49)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000002e-0000-0000-0000-000000000000"))
+
+  (text "R1  10 kΩ" (at 71 45 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "0000002f-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 45 45) (xy 55 45))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000030-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 88 45) (xy 100 45))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000031-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 100 33) (end 112 42)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000032-0000-0000-0000-000000000000"))
+
+  (text "D1" (at 106 37 0)
+    (effects (font (size 1.0 1.0)) )
+    (uuid "00000033-0000-0000-0000-000000000000"))
+
+  (text "BAT54" (at 106 40 0)
+    (effects (font (size 0.9 0.9)) )
+    (uuid "00000034-0000-0000-0000-000000000000"))
+
+  (text "+3V3" (at 106 30 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "00000035-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 106 33) (xy 106 31))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000036-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 106 42) (xy 106 45) (xy 100 45))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000037-0000-0000-0000-000000000000"))
+
+  (rectangle (start 100 45) (end 112 54)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000038-0000-0000-0000-000000000000"))
+
+  (text "D2" (at 106 48 0)
+    (effects (font (size 1.0 1.0)) )
+    (uuid "00000039-0000-0000-0000-000000000000"))
+
+  (text "BAT54" (at 106 51 0)
+    (effects (font (size 0.9 0.9)) )
+    (uuid "0000003a-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 106 54) (xy 106 57))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000003b-0000-0000-0000-000000000000"))
+
+  (text "GND" (at 106 59 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "0000003c-0000-0000-0000-000000000000"))
+
+  (text "→ GPIO12" (at 114 45 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000003d-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 112 45) (xy 114 45))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000003e-0000-0000-0000-000000000000"))
+
+  (text "5V clamp: R1+D1→3.6V on GPIO12 ✓" (at 114 49 0)
+    (effects (font (size 0.9 0.9) (italic yes)))
+    (uuid "0000003f-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 55 58) (end 88 66)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000040-0000-0000-0000-000000000000"))
+
+  (text "R2  100 kΩ" (at 71 62 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "00000041-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 45 62) (xy 55 62))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000042-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 88 62) (xy 114 62))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000043-0000-0000-0000-000000000000"))
+
+  (text "→ GPIO13  (I²C SCL sniffer)" (at 114 62 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000044-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 95 71) (end 117 79)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000045-0000-0000-0000-000000000000"))
+
+  (text "D3 BAT54" (at 106 75 0)
+    (effects (font (size 1.0 1.0)) )
+    (uuid "00000046-0000-0000-0000-000000000000"))
+
+  (rectangle (start 55 71) (end 93 79)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000047-0000-0000-0000-000000000000"))
+
+  (text "R3  470 Ω" (at 74 75 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "00000048-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 45 75) (xy 55 75))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000049-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 93 75) (xy 95 75))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000004a-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 117 75) (xy 125 75))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000004b-0000-0000-0000-000000000000"))
+
+  (text "← GPIO15  (OUTPUT HIGH in diode/LED mode only)" (at 125 75 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000004c-0000-0000-0000-000000000000"))
+
+  (text "D3 blocks probe→GPIO15 at boot (reverse biased)" (at 55 81 0)
+    (effects (font (size 0.9 0.9) (italic yes)))
+    (uuid "0000004d-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 55 87) (end 88 95)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000004e-0000-0000-0000-000000000000"))
+
+  (text "R4  330 Ω" (at 71 91 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "0000004f-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 45 91) (xy 55 91))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000050-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 88 91) (xy 114 91))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000051-0000-0000-0000-000000000000"))
+
+  (text "← GPIO14  (INPUT/high-Z by default)" (at 114 91 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "00000052-0000-0000-0000-000000000000"))
+
+  (text "Short-circuit protection: 3.3V/330Ω = 10 mA max ✓" (at 55 97 0)
+    (effects (font (size 0.9 0.9) (italic yes)))
+    (uuid "00000053-0000-0000-0000-000000000000"))
+
+
+  (text "ADC DIVIDER  R5=680kΩ / R6=100kΩ  ratio 1/7.8  →  25V max" (at 45 103 0)
+    (effects (font (size 1.27 1.27) (bold yes)))
+    (uuid "00000054-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 45 148) (xy 45 107))
+    (stroke (width 0.5) (type default)) (fill (type none))
+    (uuid "00000055-0000-0000-0000-000000000000"))
+
+  (rectangle (start 37 107) (end 53 125)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000056-0000-0000-0000-000000000000"))
+
+  (text "R5" (at 45 113 0)
+    (effects (font (size 1.27 1.27) (bold yes)) )
+    (uuid "00000057-0000-0000-0000-000000000000"))
+
+  (text "680 kΩ" (at 45 118 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "00000058-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 37 125) (xy 45 125) (xy 53 125))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000059-0000-0000-0000-000000000000"))
+
+  (text "ADC_NODE" (at 55 125 0)
+    (effects (font (size 1.0 1.0)))
+    (uuid "0000005a-0000-0000-0000-000000000000"))
+
+  (text "→ A0  (firmware reads × 7.8 for mV)" (at 80 125 0)
+    (effects (font (size 1.1 1.1)))
+    (uuid "0000005b-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 55 125) (xy 80 125))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000005c-0000-0000-0000-000000000000"))
+
+  (rectangle (start 37 127) (end 53 145)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000005d-0000-0000-0000-000000000000"))
+
+  (text "R6" (at 45 133 0)
+    (effects (font (size 1.27 1.27) (bold yes)) )
+    (uuid "0000005e-0000-0000-0000-000000000000"))
+
+  (text "100 kΩ" (at 45 138 0)
+    (effects (font (size 1.1 1.1)) )
+    (uuid "0000005f-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 45 145) (xy 45 149))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000060-0000-0000-0000-000000000000"))
+
+  (text "GND" (at 45 151 0)
+    (effects (font (size 1.27 1.27)) )
+    (uuid "00000061-0000-0000-0000-000000000000"))
+
+  (text "3.3V→0.42V  5V→0.64V  25V→3.21V on A0" (at 55 133 0)
+    (effects (font (size 1.0 1.0) (italic yes)))
+    (uuid "00000062-0000-0000-0000-000000000000"))
+
+
+  (text "BUTTONS" (at 20 157 0)
+    (effects (font (size 1.27 1.27) (bold yes)) )
+    (uuid "00000063-0000-0000-0000-000000000000"))
+
+  (rectangle (start 8 160) (end 38 170)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000064-0000-0000-0000-000000000000"))
+
+  (text "SW1  Button 1" (at 23 164 0)
+    (effects (font (size 1.0 1.0)) )
+    (uuid "00000065-0000-0000-0000-000000000000"))
+
+  (text "Tactile 6x6" (at 23 168 0)
+    (effects (font (size 0.9 0.9)) )
+    (uuid "00000066-0000-0000-0000-000000000000"))
+
+  (text "GPIO0 ──┤" (at 8 162 0)
+    (effects (font (size 1.0 1.0)))
+    (uuid "00000067-0000-0000-0000-000000000000"))
+
+  (text "├── GND" (at 39 162 0)
+    (effects (font (size 1.0 1.0)))
+    (uuid "00000068-0000-0000-0000-000000000000"))
+
+  (text "⚠ Do NOT hold LOW at power-on (boot pin)" (at 8 172 0)
+    (effects (font (size 0.9 0.9) (italic yes)))
+    (uuid "00000069-0000-0000-0000-000000000000"))
+
+  (rectangle (start 70 160) (end 100 170)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000006a-0000-0000-0000-000000000000"))
+
+  (text "SW2  Button 2" (at 85 164 0)
+    (effects (font (size 1.0 1.0)) )
+    (uuid "0000006b-0000-0000-0000-000000000000"))
+
+  (text "Tactile 6x6" (at 85 168 0)
+    (effects (font (size 0.9 0.9)) )
+    (uuid "0000006c-0000-0000-0000-000000000000"))
+
+  (text "GPIO2 ──┤" (at 70 162 0)
+    (effects (font (size 1.0 1.0)))
+    (uuid "0000006d-0000-0000-0000-000000000000"))
+
+  (text "├── GND" (at 101 162 0)
+    (effects (font (size 1.0 1.0)))
+    (uuid "0000006e-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 8 28) (end 38 42)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000006f-0000-0000-0000-000000000000"))
+
+  (text "J3" (at 11 32 0)
+    (effects (font (size 1.5 1.5) (bold yes)))
+    (uuid "00000070-0000-0000-0000-000000000000"))
+
+  (text "DIN-5  MIDI" (at 23 33 0)
+    (effects (font (size 1.0 1.0)) )
+    (uuid "00000071-0000-0000-0000-000000000000"))
+
+  (text "Female 180°" (at 23 37 0)
+    (effects (font (size 0.9 0.9)) )
+    (uuid "00000072-0000-0000-0000-000000000000"))
+
+  (text "(optional)" (at 23 40 0)
+    (effects (font (size 0.9 0.9)) )
+    (uuid "00000073-0000-0000-0000-000000000000"))
+
+  (rectangle (start 40 31) (end 60 37)
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000074-0000-0000-0000-000000000000"))
+
+  (text "R7  220 Ω" (at 50 34 0)
+    (effects (font (size 1.0 1.0)) )
+    (uuid "00000075-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 38 34) (xy 40 34))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "00000076-0000-0000-0000-000000000000"))
+
+  (text "pin4 ──┤   ├── → GPIO3 (RX)" (at 40 39 0)
+    (effects (font (size 0.9 0.9)))
+    (uuid "00000077-0000-0000-0000-000000000000"))
+
+  (text "pin5 ─── GND     (also DMX512 at 250 kbaud)" (at 40 42 0)
+    (effects (font (size 0.9 0.9)))
+    (uuid "00000078-0000-0000-0000-000000000000"))
+
+
+  (rectangle (start 8 176) (end 148 183)
+    (stroke (width 0.3) (type dash)) (fill (type none))
+    (uuid "00000079-0000-0000-0000-000000000000"))
+
+  (text "R8  4.7 kΩ  DNP  (DO NOT POPULATE)  — 1-Wire pull-up must be placed on the bus, NOT on the probe tip" (at 78 179 0)
+    (effects (font (size 1.0 1.0) (italic yes)) )
+    (uuid "0000007a-0000-0000-0000-000000000000"))
+
+
+  (text "BILL OF MATERIALS" (at 219 150 0)
+    (effects (font (size 1.5 1.5) (bold yes)) )
+    (uuid "0000007b-0000-0000-0000-000000000000"))
+
+  (polyline (pts (xy 153 153) (xy 285 153))
+    (stroke (width 0.254) (type default)) (fill (type none))
+    (uuid "0000007c-0000-0000-0000-000000000000"))
+
+
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+
+)

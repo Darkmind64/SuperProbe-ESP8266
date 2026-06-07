@@ -1,348 +1,260 @@
-# SuperProbe ESP8266 - Hardware Schematic
+# SuperProbe ESP8266 — Schéma électronique
 
-## Block Diagram
+**Fichier KiCad :** `SuperProbe_schematic.kicad_sch` (format KiCad 6 S-expression)  
+**Mise à jour :** 2026-05-17  
+**Révision :** 1.2 — pointe unique, sans commutateur, compatible 3.3V et 5V
+
+---
+
+## Contraintes de conception
+
+- **Une seule pointe de touche** (J1) + référence GND (J2)
+- **Aucun switch externe** — la plage de mesure est sélectionnée par le firmware
+- **Compatible 3.3V et 5V** — les signaux 5V TTL sont protégés sur l'entrée
+- Tous les GPIOs "source" (GPIO14, GPIO15) sont en haute impédance par défaut ;
+  le firmware les configure en OUTPUT uniquement pendant leur mode propre
+
+---
+
+## Vue d'ensemble
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    HELTEC WiFi Kit 8                            │
-│                   (ESP8266 + SSD1306 OLED)                      │
-│                                                                 │
-│  ┌──────────────────────────────────────────────────────────┐  │
-│  │ ESP8266 Core (160 MHz Tensilica L06)                    │  │
-│  │ - 4MB Flash SPI                                         │  │
-│  │ - 520KB SRAM                                            │  │
-│  └──────────────────────────────────────────────────────────┘  │
-│           │           │              │                         │
-│    I2C    │     GPIO  │    ADC      │    UART                │
-│    (D1/D2)│    (D0-D8)│    (A0)     │    (TX/RX)             │
-│           │           │              │                         │
-│  ┌────────┴────┐   ┌──┴───────┐  ┌──┴──┐  ┌────────┐        │
-│  │ SSD1306     │   │GPIO Logic│  │ADC  │  │UART TX│        │
-│  │ 128×32 OLED │   │Probe Pin │  │(A0) │  │(GPIO1)│        │
-│  │(0x3C Addr)  │   │          │  │     │  │       │        │
-│  └─────────────┘   └──────────┘  └─────┘  └───┬───┘        │
-│         │               │            │         │              │
-└─────────┼───────────────┼────────────┼─────────┼──────────────┘
-          │               │            │         │
-     [Display]      [Probe Network]  [ADC]   [MIDI/Serial]
+                  ┌───────────────────────────────────────────┐
+  J1 (pointe) ───►│ Réseau sonde                              │
+  J2 (GND)   ───►│ (R1..R5, D1..D3, C1..C2)                 │
+                  │                                           │
+                  │    ┌────────────────────────────────┐     │
+                  │    │    Heltec WiFi Kit 8 (U1)      │     │
+                  │    │  ESP8266 @ 160 MHz             │     │
+                  │    │  OLED SSD1306 128×32 (intégré) │     │
+                  │    └────────────────────────────────┘     │
+                  │                                           │
+  SW1 ──────────►│ GPIO0  (Button 1)                         │
+  SW2 ──────────►│ GPIO2  (Button 2)                         │
+  J3 (DIN-5) ───►│ GPIO3  (MIDI RX)                          │
+                  └───────────────────────────────────────────┘
 ```
 
 ---
 
-## Detailed Pin Connections
+## Schéma détaillé
 
-### 1. OLED Display (Already Integrated)
-```
-Heltec WiFi Kit 8 Pin Header:
-┌────┬────┬────┬────┐
-│ D1 │ D2 │ TX │ RX │  (Top header)
-├────┼────┼────┼────┤
-│SCL │SDA │ 1  │ 3  │  (GPIO numbers)
-└────┴────┴────┴────┘
-
-D1 (GPIO5)  = SCL (I2C Clock)    ──→ SSD1306 SCL
-D2 (GPIO4)  = SDA (I2C Data)     ──→ SSD1306 SDA
-GND                              ──→ SSD1306 GND
-3.3V                             ──→ SSD1306 VDD
-
-I2C Address: 0x3C (verify with I2C scanner if needed)
-Voltage: 3.3V only (no 5V on OLED!)
-```
-
-### 2. Push Buttons (External, Add These)
-```
-Button 1 (Menu Up/Previous Mode):
-  Heltec D3 (GPIO0) ──┬──── GND
-                      │
-                   [100nF]
-                      │
-                     GND
-
-Button 2 (Menu Down/Next Mode):
-  Heltec D4 (GPIO2) ──┬──── GND
-                      │
-                   [100nF]
-                      │
-                     GND
-
-⚠️  WARNING: GPIO0 and GPIO2 are boot pins!
-    Never hold LOW during power-on.
-    The 100nF capacitors help with debouncing.
-```
-
-### 3. Test Probe Network
+### 1. Entrée sonde — protection et conditionnement
 
 ```
-                  ┌─────────────────────────────────────┐
-                  │      EXTERNAL PROBE NETWORK         │
-                  └─────────────────────────────────────┘
+J1 (4mm Banane rouge — PROBE_TIP)
+   │
+   ├── R1 (10 kΩ) ──────────────────────────────── GPIO12 (PROBE_INPUT)
+   │                │                          │
+   │              D1 (BAT54)                D2 (BAT54)
+   │         anode→3V3, cathode→nœud   anode→nœud, cathode→GND
+   │         [clamp haut : max 3.6V]   [clamp bas : min -0.3V]
+   │
+   ├── R2 (100 kΩ) ─────────────────────────────── GPIO13 (CAP_100K / SCL I²C)
+   │                                              [OUTPUT LOW par défaut = 100kΩ pull-down
+   │                                               → charge acceptable sur sources normales]
+   │
+   ├── D3 (BAT54, anode→GPIO15) ── R3 (470 Ω) ─── GPIO15 (LED_CTRL)
+   │   [D3 bloque le courant probe→GPIO15 au boot ; permet GPIO15→probe en test diode/LED]
+   │
+   ├── R4 (330 Ω) ─────────────────────────────── GPIO14 (PROBE_OUTPUT)
+   │   [INPUT (haute-Z) par défaut ; OUTPUT seulement en mode génération signal]
+   │   [330Ω : protection court-circuit GPIO14 à 10mA max]
+   │
+   └── R5 (330 kΩ) ── [nœud ADC] ── A0
+                           │
+                          R6 (100 kΩ)
+                           │
+                          GND
 
-Probe Tip ──┬────────────────────────────────────────────┐
-            │                                             │
-            ├─ [100kΩ] ──→ D7 (GPIO13)  [PROBE_POWER_100K]
-            │
-            ├─ [10kΩ] ───→ D0 (GPIO16)  [PROBE_POWER_10K]
-            │
-            ├─ [470Ω] ───→ D8 (GPIO15)  [PROBE_POWER_470]
-            │
-            ├──────────────→ D6 (GPIO12) [PROBE_INPUT] (digital/frequency)
-            │
-            ├──────────────→ A0          [ADC_PIN] (analog measurement)
-            │               │
-            │           ┌───┴──────┬──────┐
-            │           │          │      │
-            │        [R1-div]  [R2-div]  [C-bypass]
-            │           │          │      │
-            │           GND        │     GND
-            │                      │
-            └──────────────────────┴──────────────────── GND
-                                  
-[100kΩ, 10kΩ, 470Ω resistors go from Probe Tip to GPIO outputs]
-[When GPIO is LOW, resistor is "engaged" (connected to 3.3V internally)]
-[When GPIO is HIGH, resistor is "disabled" (floating)]
-
-R1-div, R2-div: Voltage dividers (see below)
-C-bypass: 10µF capacitor for ADC noise filtering
+J2 (4mm Banane noir) ─── GND
 ```
 
-### 4. Voltage Measurement Dividers (On Probe Input)
+**Protection GPIO12 pour signaux 5V :**
+- Signal 5V + R1=10kΩ + D1 (clamp 3V3) → I_D1 = (5−3.3−0.3)/10kΩ = 0.14mA ✓
+- V_GPIO12 = 3.3+0.3 = 3.6V = limite absolue ESP8266 ✓
+- Bande passante : f(-3dB) ≈ 1/(2π×10kΩ×100pF) ≈ 160kHz (câble 100pF)
 
-#### For 0-5V Range:
-```
-Probe Tip ──┬─── R1 (4.7kΩ) ───┬──→ A0 (0-1V) ──→ [10µF cap] ─→ GND
-            │                  │
-            └──── R2 (1kΩ) ────┘
-                  │
-                 GND
+**Diviseur ADC fixe (sans commutateur) :**
+- Ratio = (R5+R6)/R6 = (330+100)/100 = 4,3  →  V_probe = V_A0 × 4,3
+- 3,3V  → 0,77V sur A0 ✓
+- 5,0V  → 1,16V sur A0 ✓
+- 14,2V → 3,30V sur A0 ✓ (pleine échelle, limite Heltec A0 ≈ 3,3V)
+- Le firmware applique le facteur ×4,3 pour tous les modes voltmètre (`ADC_DIV_RATIO = 4.3`)
 
-Voltage conversion: V_actual = V_measured × (5V / 1V)
-                           = ADC_value × (5.0 / 1023.0)
-```
-
-#### For 0-25V Range:
-```
-Probe Tip ──┬─── R1 (24kΩ) ───┬──→ A0 (0-1.3V) ──→ [10µF cap] ─→ GND
-            │                 │
-            └──── R2 (1kΩ) ────┘
-                  │
-                 GND
-
-Voltage conversion: V_actual = V_measured × (25V / 1.3V)
-                           = ADC_value × (25.0 / 1023.0)
-```
-
-#### Switch Selection:
-```
-3-position slide switch:
-  Position 1: Probe Tip → [100kΩ network only] (logic probe)
-  Position 2: Probe Tip → [R1/R2 divider ÷5] (0-5V voltmeter)
-  Position 3: Probe Tip → [R1/R2 divider ÷25] (0-25V voltmeter)
-
-Each position routes to different GPIO and ADC path.
-```
-
-### 5. Output Probe (Signal Generation)
+### 2. Sortie sonde (génération de signal)
 
 ```
-D5 (GPIO14) ────→ 470Ω Series Resistor ───→ Probe Output Tip
-                          │
-                         GND (when low)
-                         
-Max output current: 12mA @ 3.3V
-Can drive:
-  - 38kHz IR LED (with 470Ω)
-  - RC servo control signal
-  - Square wave logic analyzer
-  - Audio signal (with filter)
+GPIO14 (PROBE_OUTPUT) → R4 (330 Ω) → J1 (PROBE_TIP)
+
+État par défaut : GPIO14 = INPUT (haute impédance) — aucune charge sur la pointe
+État actif     : GPIO14 = OUTPUT uniquement pendant les modes de génération
+                 (Logic Pulser, Signal Gen., Square Wave, PWM, IR 38kHz, Servo Out, Noise)
 ```
 
-### 6. Complete Pin Summary
+Court-circuit vers GND : I_max = 3.3V / 330Ω = 10mA ✓ (limite GPIO14 = 12mA)
 
-| Heltec Header | GPIO | ESP8266 Pin | Function | Direction | Notes |
-|---|---|---|---|---|---|
-| D0 | 16 | GPIO16 | PROBE_POWER_10K | OUT | Pull-up for logic probe |
-| D1 | 5 | GPIO5 | OLED_SCL | I2C | Already wired to OLED |
-| D2 | 4 | GPIO4 | OLED_SDA | I2C | Already wired to OLED |
-| D3 | 0 | GPIO0 | BUTTON1 | IN | Active-low, boot pin ⚠️ |
-| D4 | 2 | GPIO2 | BUTTON2 | IN | Active-low, boot pin ⚠️ |
-| D5 | 14 | GPIO14 | PROBE_OUTPUT | OUT | Signal generation |
-| D6 | 12 | GPIO12 | PROBE_INPUT | IN | Frequency, logic, cap |
-| D7 | 13 | GPIO13 | PROBE_POWER_100K | OUT | Capacitor charge |
-| D8 | 15 | GPIO15 | PROBE_POWER_470 | OUT | LED/diode test |
-| TX | 1 | GPIO1 | SERIAL_TX | OUT | Serial/MIDI output |
-| RX | 3 | GPIO3 | SERIAL_RX | IN | Serial input |
-| A0 | - | GPIO17 | ADC_PIN | IN | 0-1V analog input |
-| GND | - | - | Ground | - | Common return |
-| 3V3 | - | - | Power | IN | 3.3V supply |
+### 3. Test diode / LED
 
----
-
-## Physical Layout Recommendations
-
-### Probe Assembly
 ```
-    ┌─────────────────────┐
-    │  Probe Tip          │  (Sharp point or BNC connector)
-    │  (Signal wire)      │
-    └────────┬────────────┘
-             │
-      ┌──────┴──────┐
-      │  100kΩ ──→ D7
-      │   10kΩ ──→ D0
-      │  470Ω  ──→ D8
-      │           
-      │  to A0 (via divider)
-      │  to D6 (digital)
-      │  to GND
-      │
-    ┌─┴──────────────┐
-    │ 4-turn shielded│  (Twisted pair SH Ø6mm)
-    │ probe cable    │  (Red: signal, Black: GND)
-    └─┬──────────────┘
-      │
-      └──→ [Heltec WiFi Kit 8 Pin Headers]
+GPIO15 → D3 (BAT54, anode→GPIO15) → R3 (470 Ω) → PROBE_TIP
+
+État par défaut : GPIO15 = INPUT (haute impédance) — aucune charge sur la pointe
+État actif     : GPIO15 = OUTPUT HIGH uniquement en modes Diode Tester et LED Tester
 ```
 
-### PCB / Breadboard Assembly
-```
-Optional: Design a small breakout board with:
-  - 10x connectors for GPIO (D0-D8, TX, RX)
-  - 4x connectors for resistor network
-  - 2x connectors for buttons
-  - 3x connectors for voltage divider selectors
-  - Terminal block for probe cables
+Courant de test : (3.3 − Vf_D3(≈0.3V) − Vf_DUT) / 470Ω
+- Diode Si (Vf=0.7V) : (3.3−0.3−0.7)/470 = 4.9mA ✓
+- LED rouge (Vf=2.0V) : (3.3−0.3−2.0)/470 = 2.1mA ✓ (suffisant pour mesure)
+- LED bleue (Vf=3.0V) : (3.3−0.3−3.0)/470 = 0mA → saturation (affichera >3V)
 
-Fritzing diagram recommended for clarity.
+> Note : la chute de D3 (~0.3V) n'affecte pas la mesure de Vf car le voltmètre mesure
+> la tension directement sur la pointe (= Vf du DUT), pas la tension au cathode de D3.
+
+**Protection boot GPIO15 :**
+- Au démarrage, même avec la pointe à 5V sur le circuit : D3 est en polarisation inverse
+- GPIO15 reste tiré vers GND par le pull-down interne ESP8266 (12kΩ) ✓
+- Boot SPI flash normal garanti ✓
+
+### 4. Mode condensateur (GPIO13)
+
+```
+GPIO13 (OUTPUT HIGH) → R2 (100 kΩ) → PROBE_TIP → condensateur sous test → GND
+GPIO12 surveille la tension sur PROBE_TIP (seuil ~2.6V)
+
+Charge parasite : R5+R6 = 780 kΩ en parallèle avec le condensateur
+→ Tension finale ≈ 3.3V × 780/(100+780) = 3.0V (au lieu de 3.3V)
+→ Seuil de détection 2.6V toujours atteignable ✓
+→ Constante de calibration CAP_100K_CALIB ajustée en conséquence
+```
+
+**Sortie du mode condensateur :**
+GPIO13 revient en `INPUT` (haute impédance) à la sortie du mode.
+
+### 5. Mode I²C Sniffer (GPIO12 + GPIO13)
+
+```
+GPIO12 = SDA (PROBE_INPUT en haute-Z via GPEC)
+GPIO13 = SCL (haute-Z via GPEC — reconfigurée temporairement depuis OUTPUT)
+
+À la sortie du mode : GPIO13 restaurée en INPUT (ou OUTPUT LOW selon firmware)
+Ne pas connecter un bus I²C à tension > 3.3V
+```
+
+### 6. Boutons
+
+```
+GPIO0 ─── SW1 ─── GND   [pull-up interne INPUT_PULLUP]
+GPIO2 ─── SW2 ─── GND   [pull-up interne INPUT_PULLUP]
+
+⚠ GPIO0 et GPIO2 = pins de boot ESP8266
+  Ne pas maintenir LOW à la mise sous tension (appui accidentel sur SW1/SW2)
+  Appui APRÈS le boot : sans risque
+```
+
+### 7. MIDI — Connecteur DIN-5 (J3)
+
+```
+J3 DIN-5 femelle (vue câblage) :
+  Broche 4 ─── R7 (220 Ω) ─── GPIO3 (RX)
+  Broche 5 ─── GND
+
+Optionnel : optocoupleur 6N138 entre DIN-5 et GPIO3 (isolation galvanique)
+```
+
+### 8. Pull-up 1-Wire (R8 — **ne pas souder**)
+
+```
+⚠ R8 (4.7 kΩ) entre 3V3 et PROBE_TIP : NE PAS SOUDER (DNP)
+
+Raison : R8 câblé en permanence = pull-up 4.7kΩ sur la pointe
+→ Fausse les mesures de tension (source de courant parasite vers 3V3)
+→ Perturbe la mesure de fréquence (pull-up actif = flancs déformés)
+
+Alternative correcte : utiliser un pull-up 4.7kΩ directement sur le bus
+1-Wire côté dispositif, pas sur la pointe.
+```
+
+### 9. Découplage alimentation
+
+```
+3V3 ─── C1 (100 nF, X7R 0805) ─── GND   [découplage HF, proche de U1]
+3V3 ─── C2 (10 µF, 16V 0805) ──── GND   [découplage BF]
 ```
 
 ---
 
-## Power Supply
+## Comportement des GPIO selon le mode actif
 
-### Heltec WiFi Kit 8 Built-in Features:
-- USB power input with protection
-- 3.7V LiPo battery connector (SH1.25-2)
-- Integrated charge management (TP4054)
-- Overcharge protection
-- USB/Battery auto-selection
+| GPIO | R série | Défaut firmware | Actif dans |
+|------|---------|-----------------|------------|
+| GPIO12 (PROBE_INPUT)  | R1 10kΩ  | `INPUT`      | Tous modes mesure (lecture) |
+| GPIO13 (CAP_100K/SCL) | R2 100kΩ | `OUTPUT LOW` | Mode 10 Capacitance (OUTPUT HIGH) ; Mode 15 I²C SCL (INPUT) |
+| GPIO14 (PROBE_OUTPUT) | R4 330Ω  | **`INPUT`**  | Modes 9, 23–30, 33–35, 42, 44 (OUTPUT) |
+| GPIO15 (LED_CTRL)     | R3 470Ω  | **`INPUT`**  | Modes 31, 32 Diode/LED (OUTPUT HIGH) |
 
-### Probe Network Power:
-- All resistors draw current from **GPIO pins** (not directly from 3.3V rail)
-- Typical GPIO output current: 12mA max (safe for 3.3V → 100kΩ → probe)
-- For **0-25V input range**: Voltage divider resistors drop most voltage
-  - R1 (24kΩ) limits current from probe to ~140µA max (safe)
-  - R2 (1kΩ) provides voltage reference to ADC (~3.3mA)
-
-### Current Budget:
-| Component | Current | Notes |
-|---|---|---|
-| OLED display | ~5mA | I2C, continuous |
-| ESP8266 core | ~80mA | WiFi off (GPIO doesn't power it) |
-| GPIO14 output | ~12mA | Signal generation max |
-| GPIO logic | ~5mA | Pull-ups, all 4 at once |
-| **Total (typical)** | **~102mA** | With WiFi off |
-| **Total (WiFi on)** | **~150-200mA** | WiFi transmission peaks |
-
-LiPo battery: 3000mAh @ 3.7V
-- Continuous: ~30 hours
-- Intermittent: ~50+ hours
+> ⚠ **Point clé firmware** : GPIO14 et GPIO15 sont initialisés en `INPUT` dans `setup()`.
+> Ils passent en `OUTPUT` uniquement pendant leur mode propre, puis reviennent en `INPUT`.
 
 ---
 
-## Troubleshooting Checklist
+## Liste de composants (BOM) — Révision 1.1
 
-### OLED Not Displaying
-```
-☐ Is D1 (GPIO5) connected to OLED SCL?
-☐ Is D2 (GPIO4) connected to OLED SDA?
-☐ Is GND connected?
-☐ Is 3.3V supplied (no 5V!)?
-☐ Is I2C address 0x3C? (try 0x3D if not)
-☐ U8g2 library installed?
-☐ Try I2C scanner: https://bit.ly/i2c-scanner
-```
+| Réf   | Valeur           | Description |
+|-------|------------------|-------------|
+| U1    | Heltec WiFi Kit 8 | Module ESP8266 + OLED 128×32 |
+| R1    | 10 kΩ, 1/4W      | Protection série entrée sonde (GPIO12) |
+| R2    | 100 kΩ, 1/4W     | Charge condensateur (GPIO13) |
+| R3    | 470 Ω, 1/4W      | Courant test diode/LED (GPIO15) |
+| R4    | **330 Ω**, 1/4W  | Protection sortie sonde (GPIO14) — ⚠ pas 100Ω |
+| R5    | 330 kΩ, 1/4W     | Diviseur ADC haut (plage 15V, ratio 4,3) |
+| R6    | 100 kΩ, 1/4W     | Diviseur ADC bas |
+| R7    | 220 Ω, 1/4W      | Série MIDI RX |
+| R8    | 4.7 kΩ (DNP)     | Pull-up 1-Wire — **ne pas souder** |
+| D1    | BAT54 (anode→3V3, cathode→nœud R1) | Clamp haut GPIO12 |
+| D2    | BAT54 (anode→nœud R1, cathode→GND) | Clamp bas GPIO12 |
+| D3    | BAT54 (anode→GPIO15, cathode→R3)   | Blocage probe→GPIO15 au boot |
+| C1    | 100 nF, X7R, 0805 | Découplage HF |
+| C2    | 10 µF, 16V, 0805  | Découplage BF |
+| SW1   | Tactile 6×6×7mm   | Button 1 (GPIO0) |
+| SW2   | Tactile 6×6×7mm   | Button 2 (GPIO2) |
+| J1    | Banane 4mm rouge  | Pointe de touche unique |
+| J2    | Banane 4mm noir   | Référence GND |
+| J3    | DIN-5 femelle 180°| Entrée MIDI (optionnel) |
 
-### Buttons Not Responding
-```
-☐ Are 100nF debounce caps installed?
-☐ GPIO0 and GPIO2 not held LOW during boot?
-☐ Buttons wired to GND when pressed?
-☐ Using INPUT_PULLUP mode?
-☐ Serial monitor shows button ISR firing?
-```
-
-### ADC Readings Unstable
-```
-☐ Is 10µF bypass capacitor on A0-GND present?
-☐ Probe cable shielded and twisted?
-☐ Is probe cable <1m long?
-☐ Any noise sources nearby (motors, RF)?
-☐ Ground connected properly at probe end?
-```
-
-### Frequency Counter Not Counting
-```
-☐ Input signal >50mV amplitude?
-☐ Is GPIO12 configured as INPUT?
-☐ Interrupt attached to GPIO12?
-☐ Signal frequency <1MHz (or use prescaler)?
-☐ Gate time exactly 1 second?
-```
+> Les D1, D2, D3 peuvent être des BAT54S (package double SOT-23) pour économiser
+> de l'espace : une BAT54S pour D1+D2 (anode commune vers nœud R1), une seule BAT54
+> pour D3.
 
 ---
 
-## Alternative Configurations
+## Modifications par rapport à la révision 1.0
 
-### Wireless Feature (Optional)
-Heltec WiFi Kit 8 has WiFi capability disabled by default in this sketch.
-To enable remote control:
-```cpp
-#include <WiFi.h>
-#include <WebServer.h>
-
-// Create web interface for mode selection
-// Send measurement data via HTTP/WebSocket
-```
-
-### Battery Monitoring
-```cpp
-// Read battery voltage via built-in ADC
-// Heltec has battery divider: battery_voltage = (ADC * 2) + 0.1
-float battery_voltage = analogRead(A0) * 2.0 / 1023.0 + 0.1;
-```
-
-### EEPROM Storage
-```cpp
-// Save last mode, baud rate, MIDI channel
-#include <EEPROM.h>
-// Or use LittleFS for file storage
-```
+| Élément       | Révision 1.0     | Révision 1.1      | Révision 1.2 |
+|---------------|------------------|-------------------|--------------|
+| JP1 (jumper)  | Présent          | **Supprimé**      | — |
+| J1 + J_output | 2 connecteurs    | **1 connecteur**  | — |
+| R4            | 100 Ω            | **330 Ω**         | — |
+| D3 (BAT54)    | Absent           | **Ajoutée**       | — |
+| R8            | DNP documenté    | DNP confirmé      | — |
+| R5            | 680 kΩ (plage 25V) | —               | **330 kΩ** — plage 0–14,2V (≈15V) |
 
 ---
 
-## Component List
+## Budget de courant
 
-### Essentials:
-- 1× Heltec WiFi Kit 8 (ESP8266 + OLED)
-- 2× Tactile push buttons (6×6×7mm)
-- 4× 100nF ceramic capacitors (debounce + bypass)
-- 2× 10µF electrolytic capacitors (ADC filtering)
-- 1× 100kΩ resistor (capacitor charge)
-- 1× 10kΩ resistor (logic probe)
-- 1× 470Ω resistor (LED/diode test)
-- 4× 2.54mm male header pins (buttons, diagnostics)
+| Composant           | Courant typ. |
+|---------------------|-------------|
+| OLED SSD1306        | 5 mA        |
+| ESP8266 @ 160MHz    | 80 mA       |
+| GPIO14 sortie max   | 10 mA       |
+| Test diode/LED      | 2–5 mA      |
+| **Total (WiFi off)**| **~100 mA** |
+| **Total (WiFi on)** | **~180 mA** |
 
-### Optional:
-- 1× 4.7kΩ resistor (0-5V divider)
-- 1× 24kΩ resistor (0-25V divider)
-- 1× 1kΩ resistor (voltage divider common)
-- 1× 3-position slide switch (range selection)
-- 1× BNC connector (probe tip, if not using wire)
-- Shielded twisted pair cable (4-conductor, ~2m)
-- Shrink tubing and heat-shrink boots
-- 0.1" Perforated PCB or breadboard
+Alimentation : USB 5V → régulateur 3.3V Heltec (500 mA max)  
+Batterie LiPo SH1.25-2 : autonomie ~10–12 h en usage courant
 
 ---
 
-**Generated for SuperProbe ESP8266 v1.0**
-**Last Updated: 2026-05-10**
+**SuperProbe ESP8266 v3.0 — Schéma révision 1.2**

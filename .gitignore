@@ -30,3 +30,10 @@ __pycache__/
 secrets.h
 secrets.cpp
 config.local.h
+
+# Claude Code session data
+.claude/
+
+# Backup files
+*.backup
+*.bak

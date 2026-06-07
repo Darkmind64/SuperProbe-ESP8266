@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1200" width="1700" height="1200">
+  <defs>
+    <style>
+      .wire { stroke: black; stroke-width: 2; fill: none; }
+      .probe-bus { stroke: #0066cc; stroke-width: 3; fill: none; }
+      .component-text { font-family: Arial, sans-serif; font-size: 12px; fill: black; }
+      .label-large { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: black; }
+      .label-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #0066cc; }
+      .label-small { font-family: Arial, sans-serif; font-size: 10px; fill: black; }
+      .label-note { font-family: Arial, sans-serif; font-size: 11px; fill: #cc0000; }
+      .resistor-box { stroke: black; stroke-width: 2; fill: white; }
+      .diode-text { font-size: 10px; fill: black; font-weight: bold; }
+      .new-diode-text { font-size: 10px; fill: #00aa00; font-weight: bold; }
+      .diode-mark { font-size: 18px; fill: #00aa00; font-weight: bold; }
+      .module-box { stroke: black; stroke-width: 2; fill: #f0f0f0; }
+      .vcc-label { font-family: Arial, sans-serif; font-size: 10px; fill: #cc0000; font-weight: bold; }
+      .gnd-label { font-family: Arial, sans-serif; font-size: 10px; fill: black; font-weight: bold; }
+      .info-box { stroke: #cc8800; stroke-width: 2; fill: #ffffcc; }
+    </style>
+  </defs>
+
+  <!-- Page background -->
+  <rect width="1700" height="1200" fill="white"/>
+
+  <!-- Title -->
+  <text x="850" y="30" class="label-title" text-anchor="middle">SuperProbe ESP8266 - Schéma Complet (Rev 1.2)</text>
+  <text x="850" y="50" class="label-small" text-anchor="middle">Avec protection D4★, D5★, D6★ (BAT54 Schottky / BZX84C3V3 Zener)</text>
+
+  <!-- ============================================================================
+       LEGEND - DIODE SYMBOLS (top left)
+       ============================================================================ -->
+  <g id="legend-diodes">
+    <text x="30" y="70" class="label-large">SYMBOLES DIODES:</text>
+
+    <!-- Standard diode: anode → triangle → bar (cathode) -->
+    <text x="30" y="90" class="component-text">Diode standard (anode LEFT → cathode RIGHT):</text>
+    <line x1="40" y1="105" x2="50" y2="105" class="wire"/>
+    <polygon points="50,100 50,110 62,105" fill="none" stroke="black" stroke-width="2"/>
+    <line x1="62" y1="100" x2="62" y2="110" stroke="black" stroke-width="2"/>
+    <line x1="62" y1="105" x2="75" y2="105" class="wire"/>
+
+    <!-- Zener: similar but bars on both sides -->
+    <text x="30" y="130" class="component-text">Zener (anode LEFT → cathode RIGHT):</text>
+    <line x1="40" y1="145" x2="50" y2="145" class="wire"/>
+    <polygon points="50,140 50,150 62,145" fill="none" stroke="#00aa00" stroke-width="2"/>
+    <line x1="60" y1="138" x2="64" y2="138" stroke="#00aa00" stroke-width="2"/>
+    <line x1="60" y1="152" x2="64" y2="152" stroke="#00aa00" stroke-width="2"/>
+    <line x1="62" y1="145" x2="75" y2="145" class="wire"/>
+  </g>
+
+  <!-- ============================================================================
+       VERTICAL PROBE TIP BUS
+       ============================================================================ -->
+  <line x1="140" y1="170" x2="140" y2="900" class="probe-bus"/>
+  <circle cx="140" cy="170" r="7" fill="#0066cc" stroke="#0066cc" stroke-width="2"/>
+  <text x="100" y="175" class="label-large">J1</text>
+  <text x="160" y="175" class="component-text">PROBE TIP</text>
+
+  <!-- ============================================================================
+       ROW 1: GPIO14 + R4(330Ω) + D4★/D5★ CLAMPS
+       ============================================================================ -->
+  <g id="row1">
+    <text x="30" y="210" class="label-small" font-weight="bold">GPIO14 (Ohmmètre):</text>
+
+    <!-- Wire from PROBE to R4 -->
+    <line x1="140" y1="220" x2="200" y2="220" class="wire"/>
+
+    <!-- R4 = 330Ω -->
+    <rect x="200" y="210" width="40" height="20" class="resistor-box"/>
+    <text x="220" y="223" class="component-text" text-anchor="middle" font-size="9">R4</text>
+    <text x="220" y="238" class="component-text" text-anchor="middle" font-size="8">330Ω</text>
+
+    <!-- Wire from R4 to clamp node -->
+    <line x1="240" y1="220" x2="310" y2="220" class="wire"/>
+    <circle cx="310" cy="220" r="3" fill="black"/>
+
+    <!-- D4 HIGH CLAMP ★ (BAT54 Schottky: anode→node LEFT, cathode→3V3 RIGHT/UP) -->
+    <polygon points="310,220 330,215 330,225" fill="none" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="330" y1="215" x2="330" y2="225" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="330" y1="220" x2="360" y2="220" stroke="#00aa00" stroke-width="2"/>
+    <text x="345" y="208" class="new-diode-text">D4 ★</text>
+
+    <!-- 3V3 connection for D4 cathode -->
+    <line x1="360" y1="220" x2="360" y2="170" stroke="#cc0000" stroke-width="2"/>
+    <text x="370" y="175" class="vcc-label">3V3</text>
+
+    <!-- D5 LOW CLAMP ★ (BAT54 Schottky: anode→GND DOWN, cathode→node UP) -->
+    <polygon points="310,220 315,245 305,245" fill="none" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="305" y1="245" x2="315" y2="245" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="310" y1="245" x2="310" y2="280" stroke="#00aa00" stroke-width="2"/>
+    <text x="318" y="265" class="new-diode-text">D5 ★</text>
+
+    <!-- GND connection for D5 anode -->
+    <text x="310" y="298" class="gnd-label" text-anchor="middle">GND</text>
+
+    <!-- Wire to ESP8266 -->
+    <line x1="310" y1="220" x2="580" y2="220" class="wire"/>
+    <text x="570" y="215" class="component-text" text-anchor="end">GPIO14</text>
+  </g>
+
+  <!-- ============================================================================
+       ROW 2: GPIO12 + D1/D2 CLAMPS
+       ============================================================================ -->
+  <g id="row2">
+    <text x="30" y="350" class="label-small" font-weight="bold">GPIO12 (Fréquence/Logic):</text>
+
+    <!-- Wire from PROBE to D1/D2 node -->
+    <line x1="140" y1="360" x2="280" y2="360" class="wire"/>
+    <circle cx="280" cy="360" r="3" fill="black"/>
+
+    <!-- D1 HIGH CLAMP (BAT54: anode→node LEFT, cathode→3V3 UP) -->
+    <polygon points="280,360 300,355 300,365" fill="none" stroke="black" stroke-width="2"/>
+    <line x1="300" y1="355" x2="300" y2="365" stroke="black" stroke-width="2"/>
+    <line x1="300" y1="360" x2="320" y2="360" stroke="black" stroke-width="1.5"/>
+    <text x="305" y="348" class="diode-text">D1</text>
+
+    <!-- 3V3 connection for D1 -->
+    <line x1="320" y1="360" x2="320" y2="310" stroke="#cc0000" stroke-width="2"/>
+    <text x="330" y="315" class="vcc-label">3V3</text>
+
+    <!-- D2 LOW CLAMP (BAT54: anode→GND DOWN, cathode→node UP) -->
+    <polygon points="280,360 275,385 285,385" fill="none" stroke="black" stroke-width="2"/>
+    <line x1="275" y1="385" x2="285" y2="385" stroke="black" stroke-width="2"/>
+    <line x1="280" y1="385" x2="280" y2="420" stroke="black" stroke-width="1.5"/>
+    <text x="288" y="403" class="diode-text">D2</text>
+
+    <!-- GND connection for D2 -->
+    <text x="280" y="438" class="gnd-label" text-anchor="middle">GND</text>
+
+    <!-- R9 MIDI SERIES PROTECTION ★ (1kΩ before probe node for MIDI) -->
+    <line x1="280" y1="360" x2="320" y2="360" class="wire" stroke="#00aa00" stroke-width="2"/>
+    <circle cx="320" cy="360" r="3" fill="#00aa00"/>
+    <text x="325" y="335" class="new-diode-text">R9 ★</text>
+    <text x="325" y="350" class="component-text" font-size="8" fill="#00aa00">1kΩ</text>
+    <text x="325" y="375" class="component-text" font-size="7" fill="#00aa00">(MIDI)</text>
+
+    <!-- Wire to ESP8266 -->
+    <line x1="320" y1="360" x2="580" y2="360" class="wire"/>
+    <text x="570" y="355" class="component-text" text-anchor="end">GPIO12</text>
+  </g>
+
+  <!-- ============================================================================
+       ROW 3: GPIO13 + R2(100kΩ)
+       ============================================================================ -->
+  <g id="row3">
+    <text x="30" y="490" class="label-small" font-weight="bold">GPIO13 (I2C SCL / Leakage):</text>
+
+    <!-- Wire from PROBE to R2 -->
+    <line x1="140" y1="500" x2="200" y2="500" class="wire"/>
+
+    <!-- R2 = 100kΩ -->
+    <rect x="200" y="490" width="40" height="20" class="resistor-box"/>
+    <text x="220" y="503" class="component-text" text-anchor="middle" font-size="9">R2</text>
+    <text x="220" y="518" class="component-text" text-anchor="middle" font-size="8">100kΩ</text>
+
+    <!-- Node after R2 -->
+    <circle cx="280" cy="500" r="3" fill="#00aa00"/>
+
+    <!-- D7 HIGH CLAMP ★ (BAT54: anode→node, cathode→3V3) -->
+    <polygon points="280,500 300,495 300,505" fill="none" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="300" y1="495" x2="300" y2="505" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="300" y1="500" x2="330" y2="500" stroke="#00aa00" stroke-width="2"/>
+    <text x="305" y="488" class="new-diode-text">D7★</text>
+
+    <!-- 3V3 for D7 -->
+    <line x1="330" y1="500" x2="330" y2="450" stroke="#cc0000" stroke-width="2"/>
+    <text x="340" y="455" class="vcc-label">3V3</text>
+
+    <!-- D8 LOW CLAMP ★ (BAT54: anode→GND, cathode→node) -->
+    <polygon points="280,500 275,525 285,525" fill="none" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="275" y1="525" x2="285" y2="525" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="280" y1="525" x2="280" y2="560" stroke="#00aa00" stroke-width="2"/>
+    <text x="288" y="543" class="new-diode-text">D8★</text>
+
+    <!-- GND for D8 -->
+    <text x="280" y="578" class="gnd-label" text-anchor="middle">GND</text>
+
+    <!-- Wire to ESP8266 -->
+    <line x1="280" y1="500" x2="580" y2="500" class="wire"/>
+    <text x="570" y="495" class="component-text" text-anchor="end">GPIO13</text>
+  </g>
+
+  <!-- ============================================================================
+       ROW 4: GPIO15 + D3 + R3(470Ω)
+       ============================================================================ -->
+  <g id="row4">
+    <text x="30" y="630" class="label-small" font-weight="bold">GPIO15 (LED/Diode test):</text>
+
+    <!-- Wire from PROBE to D3 -->
+    <line x1="140" y1="640" x2="190" y2="640" class="wire"/>
+
+    <!-- D3 BOOT PROTECTION (1N4148: anode→GPIO15, cathode→R3) -->
+    <polygon points="190,640 210,635 210,645" fill="none" stroke="black" stroke-width="2"/>
+    <line x1="210" y1="635" x2="210" y2="645" stroke="black" stroke-width="2"/>
+    <line x1="210" y1="640" x2="250" y2="640" class="wire"/>
+    <text x="215" y="628" class="diode-text">D3</text>
+
+    <!-- R3 = 470Ω -->
+    <rect x="250" y="630" width="40" height="20" class="resistor-box"/>
+    <text x="270" y="643" class="component-text" text-anchor="middle" font-size="9">R3</text>
+    <text x="270" y="658" class="component-text" text-anchor="middle" font-size="8">470Ω</text>
+
+    <!-- Wire to ESP8266 -->
+    <line x1="290" y1="640" x2="580" y2="640" class="wire"/>
+    <text x="570" y="635" class="component-text" text-anchor="end">GPIO15</text>
+  </g>
+
+  <!-- ============================================================================
+       ROW 5: A0 + ADC DIVIDER R5/R6 + D6★
+       ============================================================================ -->
+  <g id="row5">
+    <text x="30" y="770" class="label-small" font-weight="bold">A0 (Voltmètre/ADC):</text>
+
+    <!-- Wire from PROBE to R5 -->
+    <line x1="140" y1="780" x2="200" y2="780" class="wire"/>
+
+    <!-- R5 = 330kΩ (divider top) -->
+    <rect x="200" y="770" width="40" height="20" class="resistor-box"/>
+    <text x="220" y="783" class="component-text" text-anchor="middle" font-size="9">R5</text>
+    <text x="220" y="798" class="component-text" text-anchor="middle" font-size="8">330kΩ</text>
+
+    <!-- Wire from R5 to junction node (A0) -->
+    <line x1="240" y1="780" x2="320" y2="780" class="wire"/>
+    <circle cx="320" cy="780" r="3" fill="black"/>
+
+    <!-- D6 HIGH CLAMP ★ (BZX84C3V3 Zener: anode→GND DOWN, cathode→node UP) -->
+    <polygon points="320,780 325,805 315,805" fill="none" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="315" y1="805" x2="325" y2="805" stroke="#00aa00" stroke-width="2.5"/>
+    <line x1="318" y1="793" x2="322" y2="793" stroke="#00aa00" stroke-width="2"/>
+    <line x1="318" y1="817" x2="322" y2="817" stroke="#00aa00" stroke-width="2"/>
+    <line x1="320" y1="805" x2="320" y2="840" stroke="#00aa00" stroke-width="2"/>
+    <text x="328" y="815" class="new-diode-text">D6 ★</text>
+
+    <!-- GND connection for D6 anode -->
+    <text x="320" y="858" class="gnd-label" text-anchor="middle">GND</text>
+
+    <!-- Wire from junction to R6 -->
+    <line x1="320" y1="780" x2="320" y2="830" class="wire"/>
+
+    <!-- R6 = 100kΩ (divider bottom) -->
+    <rect x="300" y="830" width="40" height="20" class="resistor-box"/>
+    <text x="320" y="843" class="component-text" text-anchor="middle" font-size="9">R6</text>
+    <text x="320" y="858" class="component-text" text-anchor="middle" font-size="8">100kΩ</text>
+
+    <!-- Wire from R6 to GND -->
+    <line x1="320" y1="850" x2="320" y2="880" class="wire"/>
+    <text x="320" y="898" class="gnd-label" text-anchor="middle">GND</text>
+
+    <!-- Wire from A0 junction to ESP8266 -->
+    <line x1="320" y1="780" x2="580" y2="780" class="wire"/>
+    <text x="570" y="775" class="component-text" text-anchor="end">A0 (ADC)</text>
+
+    <!-- Info: ADC ratio -->
+    <text x="30" y="920" class="label-note">Ratio ADC = 4.3 | Pleine échelle = 14.19V | D6 = Zener 3.3V (BZX84C3V3)</text>
+  </g>
+
+  <!-- ============================================================================
+       ESP8266 MODULE BOX (right side)
+       ============================================================================ -->
+  <g id="esp8266">
+    <rect x="580" y="150" width="420" height="750" class="module-box"/>
+    <text x="650" y="175" class="label-large">Heltec WiFi Kit 8</text>
+    <text x="650" y="192" class="component-text" font-size="11">(ESP8266 + OLED 128×32)</text>
+
+    <!-- GPIO connections summary -->
+    <text x="650" y="240" class="label-large" font-size="12">GPIO CONNECTIONS:</text>
+    <text x="650" y="260" class="component-text" font-size="10">• GPIO4/GPIO5: I2C (OLED SDA/SCL)</text>
+    <text x="650" y="276" class="component-text" font-size="10">• GPIO0: Button LEFT (pull-up)</text>
+    <text x="650" y="292" class="component-text" font-size="10">• GPIO1: Button OK/TX (pull-up)</text>
+    <text x="650" y="308" class="component-text" font-size="10">• GPIO2: Button RIGHT (pull-up)</text>
+    <text x="650" y="324" class="component-text" font-size="10">• GPIO3: MIDI RX + opto</text>
+    <text x="650" y="340" class="component-text" font-size="10">• GPIO12: Fréquence input</text>
+    <text x="650" y="356" class="component-text" font-size="10">• GPIO13: I2C SCL / Leakage</text>
+    <text x="650" y="372" class="component-text" font-size="10">• GPIO14: Ohmmètre drive</text>
+    <text x="650" y="388" class="component-text" font-size="10">• GPIO15: LED/Diode test</text>
+    <text x="650" y="404" class="component-text" font-size="10">• GPIO16: OLED_RST</text>
+    <text x="650" y="420" class="component-text" font-size="10">• A0: ADC (Voltmètre)</text>
+  </g>
+
+  <!-- ============================================================================
+       RIGHT SIDE: BUTTONS, MIDI, POWER
+       ============================================================================ -->
+  <g id="right-section">
+    <!-- BUTTONS -->
+    <text x="1050" y="200" class="label-large">BUTTONS (Active-LOW)</text>
+    <text x="1050" y="225" class="component-text" font-size="10">SW1: GPIO0 (LEFT)</text>
+    <text x="1050" y="240" class="component-text" font-size="10">SW2: GPIO1 (OK)</text>
+    <text x="1050" y="255" class="component-text" font-size="10">SW3: GPIO2 (RIGHT)</text>
+    <text x="1050" y="270" class="component-text" font-size="9">→ Internal pull-ups</text>
+
+    <!-- MIDI (direct TTL via probe) -->
+    <text x="1050" y="320" class="label-large">MIDI (direct TTL)</text>
+    <text x="1050" y="340" class="component-text" font-size="10">Signal TTL 31250 baud</text>
+    <text x="1050" y="355" class="component-text" font-size="10">→ Probe tip (GPIO12)</text>
+    <text x="1050" y="370" class="component-text" font-size="10">(no opto isolation)</text>
+
+    <!-- DECOUPLING -->
+    <text x="1050" y="450" class="label-large">DECOUPLING</text>
+    <text x="1050" y="470" class="component-text" font-size="10">C1 = 100nF (3.3V ↔ GND)</text>
+    <text x="1050" y="485" class="component-text" font-size="10">C2 = 10µF (3.3V ↔ GND)</text>
+  </g>
+
+  <!-- ============================================================================
+       IMPORTANT BOX (bottom - repositioned to avoid overlap)
+       ============================================================================ -->
+  <g id="important-box">
+    <rect x="30" y="1000" width="1640" height="170" class="info-box"/>
+    <text x="60" y="1025" class="label-large" fill="#cc0000">⚠ INFORMATIONS IMPORTANTES</text>
+
+    <text x="60" y="1050" class="component-text" font-size="11">
+      • <tspan font-weight="bold">R5 = 330kΩ</tspan> (modifié depuis 680kΩ pour réduire plage à 14.19V max)
+    </text>
+    <text x="60" y="1070" class="component-text" font-size="11">
+      • <tspan font-weight="bold">ADC_DIV_RATIO = 4.3</tspan> , <tspan font-weight="bold">ADC_FULLSCALE_MV = 14190</tspan> dans le code
+    </text>
+    <text x="60" y="1090" class="component-text" font-size="11">
+      • <tspan font-weight="bold">D1, D2, D4, D5</tspan> = BAT54 Schottky (Vf=0.3V, clampe à 3.6V)
+    </text>
+    <text x="60" y="1110" class="component-text" font-size="11">
+      • <tspan font-weight="bold" fill="#cc0000">D6 DOIT être BZX84C3V3 Zener 3.3V</tspan> (pas BAT54) — protège A0 à ≤3.3V
+    </text>
+    <text x="60" y="1130" class="component-text" font-size="11">
+      • D3 = 1N4148 (protection boot GPIO15, bloque inverse-bias)
+    </text>
+    <text x="60" y="1150" class="component-text" font-size="11">
+      • <tspan fill="#00aa00" font-weight="bold">R9 = 1kΩ</tspan> série MIDI (GPIO12) — limite courants/boucles de masse
+    </text>
+    <text x="60" y="1168" class="component-text" font-size="11">
+      • <tspan fill="#00aa00" font-weight="bold">D7★, D8★</tspan> = BAT54 clamps sur GPIO13 (protège I2C SCL / Leakage)
+    </text>
+    <text x="60" y="1186" class="component-text" font-size="11">
+      • Les symboles des diodes: triangle pointe vers CATHODE, barre = CATHODE
+    </text>
+
+    <rect x="30" y="1200" width="1640" height="50" class="info-box"/>
+    <text x="60" y="1220" class="component-text" font-size="10" fill="#cc6600">
+      ⚠️ MIDI (GPIO12): Pas d'isolation optique → risque de boucles de masse si source MIDI isolée. R9=1kΩ limite les courants.
+    </text>
+  </g>
+
+</svg>
